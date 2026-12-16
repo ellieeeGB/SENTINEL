@@ -5,7 +5,6 @@ import logging
 import sys
 from pathlib import Path
 
-
 from sentinel.almacenamiento.identificadores import new_run_id
 from sentinel.configuracion.ajustes import get_settings
 from sentinel.extraccion.filtros_graphql import should_extract_from_operation
@@ -31,7 +30,9 @@ async def main() -> None:
             continue
         payload = rec.get("payload")
         if isinstance(payload, dict):
-            all_posts.extend(extract_posts_from_payload(payload, capture_id=rec.get("capture_id", "")))
+            all_posts.extend(
+                extract_posts_from_payload(payload, capture_id=rec.get("capture_id", ""))
+            )
 
     print(f"Extraídos {len(all_posts)} posts de {args.staging_file.name}")
     for i, post in enumerate(all_posts[:5], 1):

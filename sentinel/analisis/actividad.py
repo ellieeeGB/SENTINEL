@@ -10,7 +10,7 @@ _INACTIVE_PATTERNS = re.compile(
     r"falso alarm|era broma|fake news|noticia falsa|"
     r"ya detuvieron|ya capturaron|sospechoso detenido"
     r")\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 _ACTIVE_PATTERNS = re.compile(
@@ -19,7 +19,7 @@ _ACTIVE_PATTERNS = re.compile(
     r"reportan nuevos|se intensifica|empeora|"
     r"eviten la zona|no circulen|precauci[oó]n"
     r")\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 

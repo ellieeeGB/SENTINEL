@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.configuracion.ajustes import get_settings
 
@@ -10,7 +9,9 @@ from sentinel.configuracion.ajustes import get_settings
 def main() -> None:
     parser = argparse.ArgumentParser(description="Recalcula calidad de datos y refresca vistas")
     parser.add_argument("--limit", type=int, default=0, help="Máximo de posts (0 = todos)")
-    parser.add_argument("--trend-days", type=int, default=30, help="Ventana para rollups analíticos")
+    parser.add_argument(
+        "--trend-days", type=int, default=30, help="Ventana para rollups analíticos"
+    )
     args = parser.parse_args()
 
     settings = get_settings()

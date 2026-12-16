@@ -105,7 +105,9 @@ class MediaStorage:
         source_name = Path(parsed.path).name or path.name
         ext = Path(source_name).suffix.lower() or path.suffix.lower() or ".jpg"
         digest = hashlib.sha1(source_url.encode("utf-8")).hexdigest()[:12]
-        safe_post = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in publicacion_id)[:120]
+        safe_post = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in publicacion_id)[
+            :120
+        ]
         safe_name = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in source_name)
         if not safe_name.lower().endswith(ext):
             safe_name = f"{safe_name}{ext}"

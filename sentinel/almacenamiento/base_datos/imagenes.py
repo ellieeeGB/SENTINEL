@@ -37,7 +37,11 @@ class ImagenesMixin:
         local_paths = local_paths or {}
         with self._cursor() as cur:
             for i, url in enumerate(urls):
-                if i < self.settings.media_max_images_per_post and url and _is_direct_image_url(url):
+                if (
+                    i < self.settings.media_max_images_per_post
+                    and url
+                    and _is_direct_image_url(url)
+                ):
                     local_path = local_paths.get(url) or self._cache_image(publicacion_id, i, url)
                     media_id = hashlib.sha1(f"{publicacion_id}|{url}".encode()).hexdigest()
                     now = datetime.utcnow().isoformat()
@@ -168,7 +172,8 @@ class ImagenesMixin:
                 if not source_url:
                     continue
                 media_id = (
-                    item.get("id") or hashlib.sha1(f"{publicacion_id}|{source_url}".encode()).hexdigest()
+                    item.get("id")
+                    or hashlib.sha1(f"{publicacion_id}|{source_url}".encode()).hexdigest()
                 )
                 local_path = item.get("archivo_local")
                 stored = self.media_storage.upload_file(
@@ -209,7 +214,8 @@ class ImagenesMixin:
                         item.get("tipo", "image"),
                         source_url,
                         local_path,
-                        item.get("storage_provider") or (stored.storage_provider if stored else None),
+                        item.get("storage_provider")
+                        or (stored.storage_provider if stored else None),
                         item.get("bucket") or (stored.bucket if stored else None),
                         item.get("object_key") or (stored.object_key if stored else None),
                         item.get("object_url") or (stored.object_url if stored else None),

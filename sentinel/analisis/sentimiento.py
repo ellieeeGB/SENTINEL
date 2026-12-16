@@ -6,11 +6,11 @@ logger = logging.getLogger(__name__)
 
 _POSITIVE = re.compile(
     r"\b(gracias|bien|feliz|alabado|bendito|recuperado|controlado|apagado el incendio)\b",
-    re.I,
+    re.IGNORECASE,
 )
 _NEGATIVE = re.compile(
     r"\b(miedo|terror|horrible|urgente|peligro|herido|muerto|disparos|incendio|inundación|asalto|robó)\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 _ML_LABEL_MAP = {

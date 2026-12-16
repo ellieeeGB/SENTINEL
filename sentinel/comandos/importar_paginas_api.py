@@ -8,11 +8,11 @@ from pathlib import Path
 
 import httpx
 
-ROOT = Path(__file__).resolve().parents[2]
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.captura.urls_facebook import normalize_facebook_url
 from sentinel.configuracion.ajustes import Settings, get_settings
+
+ROOT = Path(__file__).resolve().parents[2]
 
 _SI = {"si", "sí"}
 
@@ -116,7 +116,9 @@ def filter_importables(fuentes: list[dict]) -> tuple[list[dict], dict[str, int]]
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sincronizar paginas desde la API de fuentes")
     parser.add_argument("--full", action="store_true", help="Ignora el checkpoint; trae todo")
-    parser.add_argument("--dry-run", action="store_true", help="No escribe en BD ni regenera compose")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="No escribe en BD ni regenera compose"
+    )
     parser.add_argument(
         "--skip-distribute",
         action="store_true",

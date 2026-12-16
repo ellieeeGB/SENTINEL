@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-
 from sentinel.almacenamiento.almacen_imagenes import MediaStorage
 from sentinel.configuracion.ajustes import get_settings
 
@@ -11,7 +10,9 @@ def main() -> None:
     settings = get_settings()
     storage = MediaStorage(settings)
     if not storage.enabled:
-        raise SystemExit(f"MEDIA_STORAGE_BACKEND={settings.media_storage_backend!r}; debe ser 'minio'")
+        raise SystemExit(
+            f"MEDIA_STORAGE_BACKEND={settings.media_storage_backend!r}; debe ser 'minio'"
+        )
 
     tmp = Path(settings.lake_dir) / "media" / "_health_minio.txt"
     tmp.parent.mkdir(parents=True, exist_ok=True)

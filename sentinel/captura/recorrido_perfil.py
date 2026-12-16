@@ -19,7 +19,7 @@ from sentinel.orquestacion.metricas import PipelineMetrics
 
 logger = logging.getLogger(__name__)
 
-_FEED_RE = re.compile(r"CometFeed|Timeline|ProfileComet|GroupsComet", re.I)
+_FEED_RE = re.compile(r"CometFeed|Timeline|ProfileComet|GroupsComet", re.IGNORECASE)
 
 _RATE_LIMIT_MARKERS = (
     "se te bloqueó temporalmente",

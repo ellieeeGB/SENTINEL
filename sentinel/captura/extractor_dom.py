@@ -104,9 +104,11 @@ _EXTRACT_JS = """
 }
 """
 
-_RELATIVE_MINUTES_RE = re.compile(r"\b(?:hace\s*)?(\d+)\s*(?:min|m|minuto|minutos)\b", re.I)
-_RELATIVE_HOURS_RE = re.compile(r"\b(?:hace\s*)?(\d+)\s*(?:h|hr|hrs|hora|horas)\b", re.I)
-_RELATIVE_DAYS_RE = re.compile(r"\b(?:hace\s*)?(\d+)\s*(?:d|día|dia|días|dias)\b", re.I)
+_RELATIVE_MINUTES_RE = re.compile(
+    r"\b(?:hace\s*)?(\d+)\s*(?:min|m|minuto|minutos)\b", re.IGNORECASE
+)
+_RELATIVE_HOURS_RE = re.compile(r"\b(?:hace\s*)?(\d+)\s*(?:h|hr|hrs|hora|horas)\b", re.IGNORECASE)
+_RELATIVE_DAYS_RE = re.compile(r"\b(?:hace\s*)?(\d+)\s*(?:d|día|dia|días|dias)\b", re.IGNORECASE)
 _UNIX_RE = re.compile(r"^\d{10,13}$")
 
 

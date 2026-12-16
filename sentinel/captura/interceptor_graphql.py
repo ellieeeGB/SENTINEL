@@ -191,7 +191,9 @@ class GraphQLInterceptor:
                 timeout=self.media_download_timeout_ms,
             )
             if not response.ok:
-                logger.debug("No se pudo descargar media de post: status=%s url=%s", response.status, url)
+                logger.debug(
+                    "No se pudo descargar media de post: status=%s url=%s", response.status, url
+                )
                 return False
             headers = {key.lower(): value for key, value in response.headers.items()}
             content_type = headers.get("content-type", "")

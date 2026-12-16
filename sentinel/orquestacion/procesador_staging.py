@@ -125,7 +125,9 @@ class StagingProcessor:
                         continue
                     label = rec.get("search_query", "")
                     try:
-                        posts = extract_posts_from_payload(payload, capture_id=rec.get("capture_id", ""))
+                        posts = extract_posts_from_payload(
+                            payload, capture_id=rec.get("capture_id", "")
+                        )
                     except Exception as exc:
                         stats.errores_extraccion += 1
                         logger.warning(
@@ -190,7 +192,9 @@ class StagingProcessor:
             filename = Path(urlparse(url).path).name
             if not filename:
                 continue
-            matches = sorted(cache_dir.glob(f"*_{filename}"), key=lambda p: p.stat().st_mtime, reverse=True)
+            matches = sorted(
+                cache_dir.glob(f"*_{filename}"), key=lambda p: p.stat().st_mtime, reverse=True
+            )
             for match in matches:
                 try:
                     if match.stat().st_size > 0:
@@ -267,7 +271,9 @@ class StagingProcessor:
                     total_posts += comments_processed
                     continue
 
-                posts, line_counts = self.collect_posts_from_files([path], run_id=run_id, ciclo_id=ciclo_id)
+                posts, line_counts = self.collect_posts_from_files(
+                    [path], run_id=run_id, ciclo_id=ciclo_id
+                )
                 by_pagina: dict[int, list[RawPost]] = {}
                 for p in posts:
                     pid = p.pagina_id or (default_pagina["id"] if default_pagina else 0)
@@ -331,7 +337,9 @@ class StagingProcessor:
                     mensaje=str(exc),
                 )
 
-        logger.info("Staging: %d archivos revisados, %d publicaciones extraídas", len(files), total_posts)
+        logger.info(
+            "Staging: %d archivos revisados, %d publicaciones extraídas", len(files), total_posts
+        )
         return total_posts
 
     def process_comment_file(self, path: Path) -> tuple[int, int]:
@@ -394,7 +402,9 @@ class StagingProcessor:
         archive_dir.mkdir(parents=True, exist_ok=True)
         target = archive_dir / path.name
         if target.exists():
-            target = archive_dir / f"{path.stem}-{datetime.utcnow().strftime('%H%M%S')}{path.suffix}"
+            target = (
+                archive_dir / f"{path.stem}-{datetime.utcnow().strftime('%H%M%S')}{path.suffix}"
+            )
         try:
             path.replace(target)
             logger.info("Staging archivado: %s", target)

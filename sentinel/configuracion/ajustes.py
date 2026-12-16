@@ -39,7 +39,6 @@ class Settings(BaseSettings):
     persist_discarded: bool = False
     revision_interval_hours: int = 6
 
-
     dedup_lookback_days: int = 14
     scrape_headless: bool = True
     scrape_slow_mo_ms: int = 0

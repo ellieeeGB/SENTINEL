@@ -7,7 +7,7 @@ from sentinel.validacion.esquemas import EntityRecord
 
 logger = logging.getLogger(__name__)
 
-_AGENCY_RE = re.compile(r"\b(fge|sspm|bomberos|polic[ií]a|fiscal[ií]a)\b", re.I)
+_AGENCY_RE = re.compile(r"\b(fge|sspm|bomberos|polic[ií]a|fiscal[ií]a)\b", re.IGNORECASE)
 
 
 @lru_cache(maxsize=1)
@@ -43,7 +43,9 @@ class EntityExtractor:
         try:
             self._nlp = _load_nlp()
         except OSError:
-            logger.warning("spaCy Spanish model missing. Run: python -m spacy download es_core_news_sm")
+            logger.warning(
+                "spaCy Spanish model missing. Run: python -m spacy download es_core_news_sm"
+            )
 
     def extract(self, text: str) -> list[EntityRecord]:
         if self._nlp is not None:

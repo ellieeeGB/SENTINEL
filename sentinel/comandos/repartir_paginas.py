@@ -6,11 +6,11 @@ import math
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.comandos.generar_compose_scrapers import write_scrapers_compose
 from sentinel.configuracion.ajustes import get_settings
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _chunk(ids: list[int], size: int) -> list[list[int]]:
@@ -58,7 +58,9 @@ def build_workers_map(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Repartir páginas entre scrapers y generar Docker Compose")
+    parser = argparse.ArgumentParser(
+        description="Repartir páginas entre scrapers y generar Docker Compose"
+    )
     parser.add_argument(
         "--pages-per-scraper",
         type=int,
@@ -142,7 +144,9 @@ def main() -> None:
             num_scrapers=None,
         )
         scraper_keys = [k for k in workers if k.startswith("scraper-vm-")][: args.max_scrapers]
-        workers = {k: v for k, v in workers.items() if not k.startswith("scraper-vm-") or k in scraper_keys}
+        workers = {
+            k: v for k, v in workers.items() if not k.startswith("scraper-vm-") or k in scraper_keys
+        }
     print(f"Páginas activas: {len(pagina_ids)}")
     print(f"Scrapers generados: {len(scraper_keys)}")
     for key in scraper_keys:

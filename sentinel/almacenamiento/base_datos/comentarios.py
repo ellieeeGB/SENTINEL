@@ -62,7 +62,9 @@ class ComentariosMixin:
                     ),
                 )
 
-    def update_post_comment_summary(self, summary: CommentSummary, *, actividad: str | None = None) -> None:
+    def update_post_comment_summary(
+        self, summary: CommentSummary, *, actividad: str | None = None
+    ) -> None:
         now = datetime.utcnow().isoformat()
         with self._cursor() as cur:
             cur.execute(

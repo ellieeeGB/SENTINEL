@@ -352,7 +352,7 @@ CATEGORY_PATTERNS: dict[PostCategory, list[tuple[str, float]]] = {
 }
 
 NOISE_STRONG = [
-    re.compile(p, re.I)
+    re.compile(p, re.IGNORECASE)
     for p in (
         r"\bsorteo\b",
         r"\bgiveaway\b",
@@ -366,7 +366,7 @@ def score_categories(text: str) -> dict[PostCategory, float]:
     scores: dict[PostCategory, float] = dict.fromkeys(PostCategory, 0.0)
     for category, patterns in CATEGORY_PATTERNS.items():
         for pattern, weight in patterns:
-            if re.search(pattern, text, re.I):
+            if re.search(pattern, text, re.IGNORECASE):
                 scores[category] += weight
     return scores
 

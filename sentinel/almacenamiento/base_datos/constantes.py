@@ -5,13 +5,13 @@ import re
 _SCHEMA_VERSION = 6
 
 
-_IMAGE_URL_PATH = re.compile(r"\.(?:avif|gif|jpe?g|png|webp)(?:$|[?#])", re.I)
+_IMAGE_URL_PATH = re.compile(r"\.(?:avif|gif|jpe?g|png|webp)(?:$|[?#])", re.IGNORECASE)
 
 
-_SMALL_IMAGE_SIZE = re.compile(r"(?:^|[_&?=])s(\d{2,4})x(\d{2,4})(?:[_&]|$)", re.I)
+_SMALL_IMAGE_SIZE = re.compile(r"(?:^|[_&?=])s(\d{2,4})x(\d{2,4})(?:[_&]|$)", re.IGNORECASE)
 
 
-_CTP_SIZE = re.compile(r"(?:^|[&?])ctp=s(\d{2,4})x(\d{2,4})(?:&|$)", re.I)
+_CTP_SIZE = re.compile(r"(?:^|[&?])ctp=s(\d{2,4})x(\d{2,4})(?:&|$)", re.IGNORECASE)
 
 
 _VALUE_VIEWS = """

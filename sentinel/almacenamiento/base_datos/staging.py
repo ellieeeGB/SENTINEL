@@ -14,17 +14,24 @@ class StagingMixin:
             logger.info("Directorio staging no existe: %s", staging_dir)
             return []
         with self._cursor() as cur:
-            cur.execute("SELECT archivo FROM staging_files WHERE estado IN ('completed', 'processing')")
+            cur.execute(
+                "SELECT archivo FROM staging_files WHERE estado IN ('completed', 'processing')"
+            )
             done = {row[0] for row in cur.fetchall()}
         candidates = [
             p
             for p in staging_dir.glob("*.jsonl")
             if p.is_file() and not p.name.endswith(".tmp.jsonl") and p.name not in done
         ]
-        by_freshness = lambda p: p.stat().st_mtime
+
+        def by_freshness(p):
+            return p.stat().st_mtime
+
         ready = [p for p in candidates if p.name.endswith(".ready.jsonl")]
         legacy = [p for p in candidates if not p.name.endswith(".ready.jsonl")]
-        return sorted(ready, key=by_freshness, reverse=True) + sorted(legacy, key=by_freshness, reverse=True)
+        return sorted(ready, key=by_freshness, reverse=True) + sorted(
+            legacy, key=by_freshness, reverse=True
+        )
 
     def register_staging_file(
         self,
@@ -69,7 +76,9 @@ class StagingMixin:
         max_retries: int = 3,
     ) -> bool:
         now = datetime.utcnow().isoformat()
-        stale_threshold = (datetime.utcnow() - timedelta(minutes=processing_ttl_minutes)).isoformat()
+        stale_threshold = (
+            datetime.utcnow() - timedelta(minutes=processing_ttl_minutes)
+        ).isoformat()
         with self._cursor() as cur:
             cur.execute(
                 """

@@ -6,7 +6,6 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-
 from sentinel.almacenamiento.base_datos import AnalyticsDB, get_analytics_db
 from sentinel.configuracion.ajustes import get_settings
 
@@ -15,7 +14,9 @@ def _print_table(rows: list[dict[str, Any]], columns: list[str]) -> None:
     if not rows:
         print("Sin registros")
         return
-    widths = {col: max(len(col), *(len(_format_cell(row.get(col))) for row in rows)) for col in columns}
+    widths = {
+        col: max(len(col), *(len(_format_cell(row.get(col))) for row in rows)) for col in columns
+    }
     header = "  ".join(col.ljust(widths[col]) for col in columns)
     print(header)
     print("  ".join("-" * widths[col] for col in columns))
@@ -31,7 +32,9 @@ def _format_cell(value: Any) -> str:
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Inspección y reparación controlada de staging SENTINEL")
+    parser = argparse.ArgumentParser(
+        description="Inspección y reparación controlada de staging SENTINEL"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("summary", help="Resumen por estado de staging_files")
@@ -52,7 +55,9 @@ def _build_parser() -> argparse.ArgumentParser:
     error_summary_cmd = sub.add_parser("error-summary", help="Agrupa errores por etapa y tipo")
     error_summary_cmd.add_argument("--limit", type=int, default=50, help="Máximo de filas")
 
-    retry_cmd = sub.add_parser("retry-failed", help="Regresa archivos failed a ready para reprocesar")
+    retry_cmd = sub.add_parser(
+        "retry-failed", help="Regresa archivos failed a ready para reprocesar"
+    )
     retry_cmd.add_argument("--archivo", help="Reintentar solo este archivo")
     retry_cmd.add_argument(
         "--include-maxed",
@@ -101,7 +106,9 @@ def _archive_completed_files(
             continue
         target = archive_dir / source.name
         if target.exists():
-            target = archive_dir / f"{source.stem}-{datetime.utcnow().strftime('%H%M%S')}{source.suffix}"
+            target = (
+                archive_dir / f"{source.stem}-{datetime.utcnow().strftime('%H%M%S')}{source.suffix}"
+            )
         print(f"{'DRY ' if dry_run else ''}{source} -> {target}")
         moved += 1
         if dry_run:

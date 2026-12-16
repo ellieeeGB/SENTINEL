@@ -6,12 +6,14 @@ from sentinel.configuracion.taxonomia import CATEGORY_LABELS_ES, PostCategory
 
 
 def _rx(p: str) -> re.Pattern[str]:
-    return re.compile(p, re.I)
+    return re.compile(p, re.IGNORECASE)
 
 
 _STRONG: list[tuple[re.Pattern[str], PostCategory, float]] = [
     (
-        _rx(r"\b(cruz azul|liga mx|chivas|am[eé]rica|pumas|gol\b|f[uú]tbol|aficionados festejan)\b"),
+        _rx(
+            r"\b(cruz azul|liga mx|chivas|am[eé]rica|pumas|gol\b|f[uú]tbol|aficionados festejan)\b"
+        ),
         PostCategory.DEPORTES,
         5.0,
     ),
@@ -26,7 +28,11 @@ _STRONG: list[tuple[re.Pattern[str], PostCategory, float]] = [
         PostCategory.NARCOTRAFICO,
         4.0,
     ),
-    (_rx(r"\b(teatro\b|obra de teatro|escena cultural|puesta en escena)\b"), PostCategory.CULTURA, 4.0),
+    (
+        _rx(r"\b(teatro\b|obra de teatro|escena cultural|puesta en escena)\b"),
+        PostCategory.CULTURA,
+        4.0,
+    ),
     (
         _rx(r"\b(riña|pelea|golpeó|patada en el rostro|agredi[oó]|tentativa de homicidio)\b"),
         PostCategory.VIOLENCIA,
@@ -34,8 +40,16 @@ _STRONG: list[tuple[re.Pattern[str], PostCategory, float]] = [
     ),
     (_rx(r"\b(estrangulad|feminicidio|fue asesinad)\b"), PostCategory.FEMINICIDIO, 5.0),
     (_rx(r"\b(homicidio|asesinato|ejecutaron|mataron a)\b"), PostCategory.HOMICIDIO, 4.0),
-    (_rx(r"\b(tren embiste|locomotora|vías del tren|ferrocarril)\b"), PostCategory.TREN_FERROCARRIL, 5.0),
-    (_rx(r"\b(choque|accidente vial|volcadura|atropellad|carambola)\b"), PostCategory.ACCIDENTE, 3.5),
+    (
+        _rx(r"\b(tren embiste|locomotora|vías del tren|ferrocarril)\b"),
+        PostCategory.TREN_FERROCARRIL,
+        5.0,
+    ),
+    (
+        _rx(r"\b(choque|accidente vial|volcadura|atropellad|carambola)\b"),
+        PostCategory.ACCIDENTE,
+        3.5,
+    ),
     (_rx(r"\b(apag[oó]n|corte de luz|sin luz|cfe\b.*apagon)\b"), PostCategory.CORTE_LUZ, 4.0),
     (
         _rx(r"\b(alcalde|gobernador|municipio de quer[eé]taro|secretar[ií]a de|semujeres)\b"),
@@ -112,7 +126,9 @@ _BLOQUEO_VIAL = _rx(
 )
 
 
-def boost_scores_from_context(text: str, scores: dict[PostCategory, float]) -> dict[PostCategory, float]:
+def boost_scores_from_context(
+    text: str, scores: dict[PostCategory, float]
+) -> dict[PostCategory, float]:
     for pattern, category, weight in _STRONG:
         if pattern.search(text):
             scores[category] = scores.get(category, 0.0) + weight

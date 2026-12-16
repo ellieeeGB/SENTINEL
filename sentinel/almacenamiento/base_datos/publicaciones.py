@@ -55,7 +55,9 @@ class PublicacionesMixin:
         ph = ", ".join("?" * len(REACTION_COLUMNS))
         rvals = tuple(rx[c] for c in REACTION_COLUMNS)
         estado = post.estado_validacion or post.status.value
-        factores_json = json.dumps(post.factores_severidad or post.severity.factores, ensure_ascii=False)
+        factores_json = json.dumps(
+            post.factores_severidad or post.severity.factores, ensure_ascii=False
+        )
         scores_json = json.dumps(post.classification.scores_top3, ensure_ascii=False)
         quality_score = self._compute_quality_score(post)
         analytic_score = self._compute_analytic_value_score(post, quality_score, eng)
@@ -210,7 +212,9 @@ class PublicacionesMixin:
                 (actividad, now, now, post_id),
             )
 
-    def get_post_id_by_platform(self, platform_post_id: str | None, permalink: str | None) -> str | None:
+    def get_post_id_by_platform(
+        self, platform_post_id: str | None, permalink: str | None
+    ) -> str | None:
         with self._cursor() as cur:
             if platform_post_id:
                 cur.execute(

@@ -4,7 +4,6 @@ import argparse
 import logging
 from pathlib import Path
 
-
 from sentinel.almacenamiento.almacen_imagenes import MediaStorage
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.configuracion.ajustes import get_settings

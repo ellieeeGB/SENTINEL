@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.analisis.clasificador import CategoryClassifier
 from sentinel.analisis.clasificador_por_reglas import classify_by_rules
@@ -51,7 +50,9 @@ def main() -> None:
         new_dist[cat.value] += 1
 
         if cat.value != row["categoria"]:
-            changes.append((row["id"], row["categoria"], cat.value, (row["etiqueta"] or "")[:40], label[:40]))
+            changes.append(
+                (row["id"], row["categoria"], cat.value, (row["etiqueta"] or "")[:40], label[:40])
+            )
             if args.apply:
                 db.update_classification(
                     row["id"],

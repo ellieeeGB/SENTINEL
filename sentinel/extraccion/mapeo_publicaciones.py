@@ -6,12 +6,12 @@ from urllib.parse import unquote, urlparse
 from sentinel.extraccion.filtros_graphql import is_ui_junk_text
 from sentinel.extraccion.modelos import EngagementMetrics, RawPost
 
-_POST_PATH = re.compile(r"/(posts|permalink|story|photo|videos|watch|reel)/", re.I)
-_IMAGE_PATH = re.compile(r"\.(?:avif|gif|jpe?g|png|webp)(?:$|[?#])", re.I)
-_SMALL_IMAGE_SIZE = re.compile(r"(?:^|[_&?=])s(\d{2,4})x(\d{2,4})(?:[_&]|$)", re.I)
-_CTP_SIZE = re.compile(r"(?:^|[&?])ctp=s(\d{2,4})x(\d{2,4})(?:&|$)", re.I)
-_IMAGE_SIZE = re.compile(r"(?:^|[_&?=])(?:s|p)(\d{2,4})x(\d{2,4})(?:[_&]|$)", re.I)
-_MX_SIZE = re.compile(r"(?:^|[&?])(?:cstp=)?mx(\d{2,4})x(\d{2,4})(?:&|$)", re.I)
+_POST_PATH = re.compile(r"/(posts|permalink|story|photo|videos|watch|reel)/", re.IGNORECASE)
+_IMAGE_PATH = re.compile(r"\.(?:avif|gif|jpe?g|png|webp)(?:$|[?#])", re.IGNORECASE)
+_SMALL_IMAGE_SIZE = re.compile(r"(?:^|[_&?=])s(\d{2,4})x(\d{2,4})(?:[_&]|$)", re.IGNORECASE)
+_CTP_SIZE = re.compile(r"(?:^|[&?])ctp=s(\d{2,4})x(\d{2,4})(?:&|$)", re.IGNORECASE)
+_IMAGE_SIZE = re.compile(r"(?:^|[_&?=])(?:s|p)(\d{2,4})x(\d{2,4})(?:[_&]|$)", re.IGNORECASE)
+_MX_SIZE = re.compile(r"(?:^|[&?])(?:cstp=)?mx(\d{2,4})x(\d{2,4})(?:&|$)", re.IGNORECASE)
 _MIN_TEXT_LEN = 25
 
 

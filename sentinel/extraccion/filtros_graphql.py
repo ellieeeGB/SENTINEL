@@ -5,7 +5,7 @@ SKIP_OPERATIONS = re.compile(
     r"Messaging|Messenger|MWChat|EncryptedBackup|CallBlock|TimeLimits|"
     r"AdsManager|CometHome|Shortcut|Privacy|OnThisDay|"
     r"Birthday|FriendRequest|WatchTab|OhaiWeb|VerifyThread|PseudoBlocked)",
-    re.I,
+    re.IGNORECASE,
 )
 
 UI_JUNK_PHRASES = (

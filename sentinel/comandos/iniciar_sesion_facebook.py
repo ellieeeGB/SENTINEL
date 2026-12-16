@@ -2,7 +2,6 @@ import argparse
 import asyncio
 from pathlib import Path
 
-
 from sentinel.configuracion.ajustes import get_settings
 
 

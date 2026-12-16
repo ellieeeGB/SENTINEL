@@ -10,7 +10,7 @@ _NON_LOCATION = re.compile(
     r"^(querétaro|queretaro|méxico|mexico|noticias|facebook|gobierno|"
     r"policía|policia|bomberos|fiscalía|fiscalia|sspm|fge|hoy|ayer|"
     r"lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)$",
-    re.I,
+    re.IGNORECASE,
 )
 
 _VALID_LABELS = frozenset({"LOC", "LOCATION", "GPE"})
@@ -40,11 +40,11 @@ _ZONAS = {
 _VIALIDAD_RE = re.compile(
     r"\b(?:av\.?|avenida|boulevard|blvd\.?|calle|carretera|libramiento|"
     r"prolongaci[oó]n|paseo)\s+([a-záéíóúñ0-9 .-]{3,60})",
-    re.I,
+    re.IGNORECASE,
 )
 _COLONIA_RE = re.compile(
     r"\b(?:colonia|col\.?|fraccionamiento|fracc\.?)\s+([a-záéíóúñ0-9 .-]{3,60})",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -65,35 +65,35 @@ class LocationCandidate:
 
 _PAGE_LOCATION_RULES: tuple[tuple[re.Pattern[str], LocationCandidate], ...] = (
     (
-        re.compile(r"\b(corregidora|el\s+pueblito)\b", re.I),
+        re.compile(r"\b(corregidora|el\s+pueblito)\b", re.IGNORECASE),
         LocationCandidate("Corregidora", 0.72, "page_municipality"),
     ),
     (
-        re.compile(r"\b(el\s+marqu[eé]s|marques|la\s+cañada|la\s+canada)\b", re.I),
+        re.compile(r"\b(el\s+marqu[eé]s|marques|la\s+cañada|la\s+canada)\b", re.IGNORECASE),
         LocationCandidate("El Marqués", 0.72, "page_municipality"),
     ),
     (
-        re.compile(r"\b(san\s+juan\s+del\s+r[ií]o|sjr)\b", re.I),
+        re.compile(r"\b(san\s+juan\s+del\s+r[ií]o|sjr)\b", re.IGNORECASE),
         LocationCandidate("San Juan del Río", 0.72, "page_municipality"),
     ),
     (
-        re.compile(r"\b(tequisquiapan|tx)\b", re.I),
+        re.compile(r"\b(tequisquiapan|tx)\b", re.IGNORECASE),
         LocationCandidate("Tequisquiapan", 0.72, "page_municipality"),
     ),
     (
-        re.compile(r"\b(pedro\s+escobedo|escobedo)\b", re.I),
+        re.compile(r"\b(pedro\s+escobedo|escobedo)\b", re.IGNORECASE),
         LocationCandidate("Pedro Escobedo", 0.72, "page_municipality"),
     ),
     (
-        re.compile(r"\b(amealco)\b", re.I),
+        re.compile(r"\b(amealco)\b", re.IGNORECASE),
         LocationCandidate("Amealco", 0.72, "page_municipality"),
     ),
     (
-        re.compile(r"\b(juriquilla)\b", re.I),
+        re.compile(r"\b(juriquilla)\b", re.IGNORECASE),
         LocationCandidate("Juriquilla", 0.76, "page_zone"),
     ),
     (
-        re.compile(r"\b(quer[eé]taro|qro|municipio\s+de\s+quer[eé]taro)\b", re.I),
+        re.compile(r"\b(quer[eé]taro|qro|municipio\s+de\s+quer[eé]taro)\b", re.IGNORECASE),
         LocationCandidate("Querétaro", 0.58, "page_scope"),
     ),
 )

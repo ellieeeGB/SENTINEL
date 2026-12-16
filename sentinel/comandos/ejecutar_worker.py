@@ -8,7 +8,6 @@ import signal
 from datetime import UTC, datetime
 from pathlib import Path
 
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.configuracion.ajustes import get_settings
 from sentinel.orquestacion.orquestador import SentinelOrchestrator

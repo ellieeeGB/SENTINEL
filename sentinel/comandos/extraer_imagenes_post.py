@@ -7,7 +7,6 @@ import logging
 from pathlib import Path
 from typing import Any
 
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.captura.extractor_imagenes import (
     _download_with_browser,

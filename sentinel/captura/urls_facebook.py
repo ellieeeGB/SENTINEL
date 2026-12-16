@@ -1,7 +1,7 @@
 import re
 from urllib.parse import parse_qs, urlparse, urlunparse
 
-_ABOUT_SUFFIX = re.compile(r"/(about|posts|photos|videos|reels?)(/|$)", re.I)
+_ABOUT_SUFFIX = re.compile(r"/(about|posts|photos|videos|reels?)(/|$)", re.IGNORECASE)
 
 
 def normalize_facebook_url(url: str) -> str:
@@ -16,7 +16,9 @@ def normalize_facebook_url(url: str) -> str:
         pid = qs.get("id", [None])[0]
         if pid:
             return f"https://www.facebook.com/profile.php?id={pid}"
-    clean = parsed._replace(query="", fragment="", path=path if path != "/" else parsed.path.split("?")[0])
+    clean = parsed._replace(
+        query="", fragment="", path=path if path != "/" else parsed.path.split("?")[0]
+    )
     return urlunparse(clean).rstrip("/")
 
 

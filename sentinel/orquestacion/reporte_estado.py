@@ -36,10 +36,14 @@ class AgentCoordinator:
         running = sum(1 for h in health if h.get("status") == "running")
         failed = sum(1 for h in health if h.get("status") == "failed")
         completed = sum(1 for h in health if h.get("status") == "completed")
-        staging_by_status = {row["estado"]: row["archivos"] for row in self.db.staging_status_summary()}
+        staging_by_status = {
+            row["estado"]: row["archivos"] for row in self.db.staging_status_summary()
+        }
         pending_staging = int(staging_by_status.get("ready", 0))
         if not staging_by_status:
-            pending_staging = len(self.db.list_unprocessed_staging_files(Path(self.settings.staging_dir)))
+            pending_staging = len(
+                self.db.list_unprocessed_staging_files(Path(self.settings.staging_dir))
+            )
         return {
             "workers_total": len(health),
             "workers_running": running,

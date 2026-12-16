@@ -4,7 +4,6 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-
 from sentinel.almacenamiento.base_datos import get_analytics_db
 from sentinel.captura.urls_facebook import normalize_facebook_url
 from sentinel.configuracion.ajustes import get_settings
@@ -83,7 +82,9 @@ def _parse_rows(rows: list[list[str]]) -> list[dict[str, str]]:
             {
                 "nombre": nombre or url_fb,
                 "url_facebook": url_fb,
-                "url_web": row[col["web"]].strip() if "web" in col and col["web"] < len(row) else "",
+                "url_web": row[col["web"]].strip()
+                if "web" in col and col["web"] < len(row)
+                else "",
                 "categoria": row[col["categoria"]].strip()
                 if "categoria" in col and col["categoria"] < len(row)
                 else "",

@@ -96,10 +96,10 @@ def _sanitize_db_value(value: Any) -> Any:
 def _normalize_postgres_sql(query: str) -> str:
     text = query
     text = text.replace("?", "%s")
-    text = re.sub(r"\bINSERT\s+OR\s+IGNORE\s+INTO\b", "INSERT INTO", text, flags=re.I)
-    text = re.sub(r"\bINSERT\s+OR\s+REPLACE\s+INTO\b", "INSERT INTO", text, flags=re.I)
+    text = re.sub(r"\bINSERT\s+OR\s+IGNORE\s+INTO\b", "INSERT INTO", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bINSERT\s+OR\s+REPLACE\s+INTO\b", "INSERT INTO", text, flags=re.IGNORECASE)
     if (
-        re.search(r"\bINSERT\s+INTO\b", text, flags=re.I)
+        re.search(r"\bINSERT\s+INTO\b", text, flags=re.IGNORECASE)
         and "ON CONFLICT" not in text.upper()
         and "RETURNING" not in text.upper()
     ):

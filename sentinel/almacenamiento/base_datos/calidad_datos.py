@@ -346,7 +346,9 @@ class CalidadDatosMixin:
                 {
                     "signature": key,
                     "publicaciones": len(items),
-                    "paginas": len({item.get("pagina_id") for item in items if item.get("pagina_id")}),
+                    "paginas": len(
+                        {item.get("pagina_id") for item in items if item.get("pagina_id")}
+                    ),
                     "publicaciones_ids": [item["id"] for item in items],
                     "enlaces": [item.get("enlace") for item in items if item.get("enlace")],
                     "contenido_preview": (items[0].get("contenido") or "")[:180],
@@ -382,7 +384,9 @@ class CalidadDatosMixin:
             "informan",
         }
         tokens = [
-            token for token in re.findall(r"[a-záéíóúñ0-9]{4,}", content.lower()) if token not in stopwords
+            token
+            for token in re.findall(r"[a-záéíóúñ0-9]{4,}", content.lower())
+            if token not in stopwords
         ]
         if len(tokens) < 5:
             return ""

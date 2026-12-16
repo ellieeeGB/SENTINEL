@@ -26,7 +26,9 @@ def content_fingerprint(text: str, length: int = 160) -> str:
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
 
 
-def make_author_id(platform: str, platform_author_id: str | None, author_display: str | None) -> str:
+def make_author_id(
+    platform: str, platform_author_id: str | None, author_display: str | None
+) -> str:
     if platform_author_id:
         key = f"{platform}|author|{platform_author_id}"
     elif author_display:

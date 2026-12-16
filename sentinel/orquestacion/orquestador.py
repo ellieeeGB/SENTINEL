@@ -220,7 +220,9 @@ class SentinelOrchestrator:
             metrics=self.metrics.to_dict(),
         )
 
-    async def _finalize_cycle(self, ciclo_id: int, run_id: str, *, skip_browser: bool = False) -> None:
+    async def _finalize_cycle(
+        self, ciclo_id: int, run_id: str, *, skip_browser: bool = False
+    ) -> None:
         try:
             rollups = self.analytics.refresh_analytic_rollups(days=30)
             logger.info("Rollups analíticos actualizados: %s", rollups)
@@ -575,7 +577,11 @@ class SentinelOrchestrator:
             if language not in {"es", "unknown"}:
                 continue
 
-            dedup_key = enriched.platform_post_id or enriched.permalink or content_fingerprint(enriched.text)
+            dedup_key = (
+                enriched.platform_post_id
+                or enriched.permalink
+                or content_fingerprint(enriched.text)
+            )
             dedup_keys = [
                 enriched.platform_post_id,
                 enriched.permalink,
