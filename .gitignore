@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+data/
+backups/
+*.dump
+*.sql.gz
+*.jsonl
+*.xlsx
+*.log
+docker-compose.scrapers.yml

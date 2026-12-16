@@ -1,0 +1,5 @@
+*
+!sentinel/
+!dependencias/
+!despliegue/base_de_datos/esquema.sql
+**/__pycache__/

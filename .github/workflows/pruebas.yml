@@ -1,0 +1,30 @@
+name: Pruebas
+
+on: [push, pull_request]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: sentinel
+          POSTGRES_USER: sentinel
+          POSTGRES_PASSWORD: clave_solo_pruebas
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sentinel" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r dependencias/base.txt ruff
+      - run: ruff check --select F sentinel pruebas
+      - run: PGPASSWORD=clave_solo_pruebas psql -h localhost -p 5433 -U sentinel -d sentinel -v ON_ERROR_STOP=1 -f despliegue/base_de_datos/esquema.sql
+      - run: python -m unittest discover -s pruebas -t .
+        env:
+          RUN_POSTGRES_TESTS: "1"
+          POSTGRES_PORT: "5433"
+          POSTGRES_PASSWORD: clave_solo_pruebas

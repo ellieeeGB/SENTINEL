@@ -1,0 +1,17 @@
+services:
+  staging-upload:
+    image: minio/mc:latest
+    container_name: sentinel-staging-upload
+    restart: unless-stopped
+    env_file: ../../.env
+    environment:
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:?set_minio_endpoint}
+      MINIO_BUCKET: ${MINIO_BUCKET:-sentinel-media}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-sentinel_minio}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?define_MINIO_SECRET_KEY_en_env}
+      STAGING_SYNC_INTERVAL_SEC: ${STAGING_SYNC_INTERVAL_SEC:-60}
+      STAGING_MINIO_PREFIX: ${STAGING_MINIO_PREFIX:-staging/inbox}
+    volumes:
+      - ../../data/staging:/data/staging
+      - ./subir_staging.sh:/scripts/subir_staging.sh:ro
+    entrypoint: ["/bin/sh", "/scripts/subir_staging.sh"]

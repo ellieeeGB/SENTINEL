@@ -1,0 +1,2 @@
+-r dependencias/scraper.txt
+-r dependencias/procesador.txt
